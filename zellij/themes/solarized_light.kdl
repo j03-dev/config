@@ -1,0 +1,154 @@
+themes {
+    solarized_light {
+        text_unselected {
+            base 101 123 131
+            background 238 232 213
+            emphasis_0 203 75 22
+            emphasis_1 42 161 152
+            emphasis_2 133 153 0
+            emphasis_3 211 54 130
+        }
+        text_selected {
+            base 7 54 66
+            background 213 206 187
+            emphasis_0 203 75 22
+            emphasis_1 42 161 152
+            emphasis_2 133 153 0
+            emphasis_3 211 54 130
+        }
+        ribbon_selected {
+            base 253 246 227
+            background 133 153 0
+            emphasis_0 220 50 47
+            emphasis_1 203 75 22
+            emphasis_2 211 54 130
+            emphasis_3 38 139 210
+        }
+        ribbon_unselected {
+            base 101 123 131
+            background 238 232 213
+            emphasis_0 220 50 47
+            emphasis_1 101 123 131
+            emphasis_2 38 139 210
+            emphasis_3 211 54 130
+        }
+        ribbon_hover {
+            base 7 54 66
+            background 213 206 187
+            emphasis_0 220 50 47
+            emphasis_1 101 123 131
+            emphasis_2 38 139 210
+            emphasis_3 211 54 130
+        }
+        table_title {
+            base 38 139 210
+            background 253 246 227
+            emphasis_0 203 75 22
+            emphasis_1 42 161 152
+            emphasis_2 133 153 0
+            emphasis_3 211 54 130
+        }
+        table_cell_selected {
+            base 7 54 66
+            background 213 206 187
+            emphasis_0 203 75 22
+            emphasis_1 42 161 152
+            emphasis_2 133 153 0
+            emphasis_3 211 54 130
+        }
+        table_cell_unselected {
+            base 101 123 131
+            background 253 246 227
+            emphasis_0 203 75 22
+            emphasis_1 42 161 152
+            emphasis_2 133 153 0
+            emphasis_3 211 54 130
+        }
+        list_selected {
+            base 7 54 66
+            background 213 206 187
+            emphasis_0 203 75 22
+            emphasis_1 42 161 152
+            emphasis_2 133 153 0
+            emphasis_3 211 54 130
+        }
+        list_unselected {
+            base 101 123 131
+            background 253 246 227
+            emphasis_0 203 75 22
+            emphasis_1 42 161 152
+            emphasis_2 133 153 0
+            emphasis_3 211 54 130
+        }
+        frame_selected {
+            base 38 139 210
+            background 253 246 227
+            emphasis_0 203 75 22
+            emphasis_1 42 161 152
+            emphasis_2 211 54 130
+            emphasis_3 253 246 227
+        }
+        frame_unselected {
+            base 147 161 161
+            background 253 246 227
+            emphasis_0 131 148 150
+            emphasis_1 147 161 161
+            emphasis_2 147 161 161
+            emphasis_3 253 246 227
+        }
+        frame_highlight {
+            base 203 75 22
+            background 253 246 227
+            emphasis_0 211 54 130
+            emphasis_1 203 75 22
+            emphasis_2 203 75 22
+            emphasis_3 203 75 22
+        }
+        exit_code_success {
+            base 133 153 0
+            background 253 246 227
+            emphasis_0 38 139 210
+            emphasis_1 101 123 131
+            emphasis_2 211 54 130
+            emphasis_3 38 139 210
+        }
+        exit_code_error {
+            base 220 50 47
+            background 253 246 227
+            emphasis_0 181 137 0
+            emphasis_1 203 75 22
+            emphasis_2 211 54 130
+            emphasis_3 38 139 210
+        }
+        multiplayer_user_colors {
+            player_1 38 139 210
+            player_2 211 54 130
+            player_3 133 153 0
+            player_4 181 137 0
+            player_5 42 161 152
+            player_6 203 75 22
+            player_7 220 50 47
+            player_8 108 113 196
+            player_9 7 54 66
+            player_10 0 43 54
+        }
+        terminal_colors {
+            black 238 232 213
+            red 220 50 47
+            green 133 153 0
+            yellow 181 137 0
+            blue 38 139 210
+            magenta 211 54 130
+            cyan 42 161 152
+            white 101 123 131
+            bright_black 147 161 161
+            bright_red 203 75 22
+            bright_green 88 110 117
+            bright_yellow 131 148 150
+            bright_blue 101 123 131
+            bright_magenta 108 113 196
+            bright_cyan 147 161 161
+            bright_white 7 54 66
+        }
+    }
+}

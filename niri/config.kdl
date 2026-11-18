@@ -1,0 +1,69 @@
+// https://yalter.github.io/niri/Configuration:-Introduction
+// 
+
+input {
+    keyboard {
+        xkb {
+            layout "jp"
+        }
+        numlock
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+}
+
+/-output "eDP-1" {
+    mode "1920x1080@120.030"
+    scale 1
+    transform "normal"
+    position x=1280 y=0
+}
+
+layout {
+    gaps 2
+    center-focused-column "never"
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+    focus-ring {
+        off
+        width 4
+        active-color "#7fc8ff"
+        inactive-color "#505050"
+    }
+    border {
+        off
+        width 4
+        active-color "#ffc87f"
+        inactive-color "#505050"
+        urgent-color "#9b0000"
+    }
+
+    shadow {
+        softness 30
+        spread 5
+        offset x=0 y=5
+        color "#0007"
+    }
+}
+
+spawn-at-startup "xdm-app"
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+animations {
+    slowdown 3.0
+}
+
+include "dms/binds.kdl"
+
+include "dms/cursor.kdl"
+
+include "dms/outputs.kdl"
+
+include "dms/windowrules.kdl"

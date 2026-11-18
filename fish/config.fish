@@ -18,55 +18,34 @@ set fish_cursor_replace_one underscore
 set fish_cursor_replace underscore
 set fish_cursor_external line
 
-export EDITOR=/home/joe/.cargo/bin/hx
-
-# bun
-set --export BUN_INSTALL "$HOME/.bun"
-set --export PATH $BUN_INSTALL/bin $PATH
-
-set --export PATH "/home/joe/.kotlin/bin" $PATH
-
-# Generated for envman. Do not edit.
-test -s ~/.config/envman/load.fish; and source ~/.config/envman/load.fish
+export EDITOR=$HOME/.cargo/bin/hx
 
 zoxide init fish | source
 
 export PATH="$HOME/.tmuxifier/bin:$PATH"
 
 # alias
-alias wrkspc="tmuxifier s workspace"
 alias ls="ls -l --color=always"
+alias gt="git-town"
 
-# Android setup
-export ANDROID_HOME="$HOME/Android"
-export ANDROID_SDK="$ANDROID_HOME/Sdk"
-export NDK_HOME="$ANDROID_HOME/Ndk"
-export PATH="$ANDROID_SDK/emulator:$PATH "
-export PATH="$ANDROID_SDK/platform-tools:$PATH"
-export PATH="$PATH:$ANDROID_SDK/tools:$ANDROID_SDK/platform-tools:$NDK_HOME"
+export ANDROID_HOME="$HOME/Android/Sdk"
+# export NDK_HOME="$ANDROID_HOME/ndk/$(ls -1 $ANDROID_HOME/ndk)"
+export JAVA_HOME="/usr/lib/jvm/java-21-temurin-jdk"
+export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/29.0.14206865"
+export ANDROID_NDK_ROOT="$ANDROID_NDK_HOME"
 
-export PATH="$ANDROID_HOME/FlutterSdk/bin:$PATH " # flutter 
+fish_add_path /home/manohy/develop/flutter/bin
+fish_add_path /home/manohy/.carbon/carbon_toolchain-0.0.0-0.nightly.2026.07.15
+
+# Then run your build command
 export PATH="$PATH:$HOME/go/bin" # go bin installation
 export PATH="/usr/local/go/bin:$PATH"
 
-# export tools
-export TOOL="/home/joe/Tools"
-export PATH="$TOOL:$PATH"
+# opencode
+fish_add_path /home/manohy/.opencode/bin
 
-# setup oracle client
-export ORACLE_HOME="$TOOL/instantclient_11_2"
-export LD_LIBRARY_PATH="$ORACLE_HOME:$LD_LIBRARY_PATH"
-export PATH="$ORACLE_HOME:$PATH"
+export HELIX_RUNTIME=~/Tools/helix-steel/runtime
 
-export DENO_INSTALL="/home/joe/.deno"
-export PATH="$DENO_INSTALL/bin:$PATH"
 
-export PATH="$HOME/.zig:$PATH"
-
-export PATH="$HOME/.local/share/gem/ruby/3.4.0/bin:$PATH"
-
-export PATH="$PATH:$HOME/.config/zide/bin"
-
-fish_add_path /home/joe/.modular/bin
-fish_add_path /home/joe/.turso
-fish_add_path /home/joe/.lua_ls/bin
+# Added by Antigravity CLI installer
+set -gx PATH "/home/manohy/.local/bin" $PATH

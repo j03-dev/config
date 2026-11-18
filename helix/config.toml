@@ -1,144 +1,53 @@
-# 🎨 Theme configuration
-theme = "default"
-
 [editor]
-# 🐭 Enable mouse support
-mouse = true
-
-# Enable cursor line
-# cursorline = true
-
-# 🔄 Enable auto-formatting and auto-saving
+mouse = false
 auto-format = true
+line-number = "relative"
 auto-save = true
-
-# 🌈 Enable color modes and true color
 color-modes = true
 true-color = true
-
-# 🐚 Set the shell to fish with the "-c" flag
-shell = ["fish", "-c"]
-
-# 📜 Set scrolloff to 8
+cursorline = true
 scrolloff = 8
-
-# 📑 Set bufferline to "multiple"
 bufferline = "multiple"
-
-# 🗄️ Set popup border to "popup"
 popup-border = "popup"
 
 end-of-line-diagnostics = "hint"
+soft-wrap.enable = true
 
-[editor.lsp]
-display-inlay-hints = false
-display-messages = true
-auto-signature-help = true
-
-[editor.inline-diagnostics]
-cursor-line = "warning" # show warnings and errors on the cursorline inline
-
-[editor.whitespace.render]
-newline = "all" # Enable rendering of newlines only
-
-[editor.whitespace.characters]
-newline = "⏎" # Choose a character to represent newlines (⏎ in this case)
-
-[editor.indent-guides]
-render = true
-character = "⸽" # Some characters that work well: "▏", "┆", "┊", "⸽"
+# [editor.clipboard-provider.custom]
+# yank = { command = "xclip", args = ["-selection", "clipboard", "-o"] }
+# paste = { command = "xclip", args = ["-selection", "clipboard"] }
+# primary-yank = { command = "xclip", args = ["-selection", "primary", "-o"] }
+# primary-paste = { command = "xclip", args = ["-selection", "primary"] }
 
 [editor.statusline]
-# 📝 Statusline configuration
-left = ["mode", "spinner", "workspace-diagnostics"]
-center = ["file-name"]
+left = ["mode", "spinner", "workspace-diagnostics", "file-name"]
+center = []
 right = ["version-control"]
 
-# 🌌 Customize mode display
-mode.normal = "N"
-mode.insert = "I"
-mode.select = "S"
-
 [editor.gutters]
-# 📊 Gutters configuration
 layout = ["spacer", "diff", "diagnostics", "line-numbers", "spacer"]
 
-[editor.cursor-shape]
-# 🔲 Customize cursor shape
-insert = "bar"
-normal = "block"
-select = "underline"
-
 [editor.file-picker]
-# 📁 File picker configuration
 hidden = false
 
 [keys.normal]
-# 🔧 Normal mode keybindings
-C-A-l = ":format"
-"C-," = ":config-open"
-C-s = ":config-reload"
-C-x = ":buffer-close!"
+esc = ["collapse_selection", "keep_primary_selection"]
+V = ["select_mode", "extend_to_line_bounds"]
+u = ["undo", "collapse_selection"]
+C-r = ["redo", "collapse_selection"]
 
-C-h = "select_prev_sibling"
-C-j = "copy_selection_on_next_line"
-C-k = "copy_selection_on_prev_line"
-C-l = "select_next_sibling"
-
-g.p = "match_brackets"
-
-# 📝 Navigation
 H = "goto_previous_buffer"
 L = "goto_next_buffer"
 
-"}" = "goto_next_paragraph"
-"{" = "goto_prev_paragraph"
+"]" = "goto_next_paragraph"
+"[" = "goto_prev_paragraph"
 
-# Muscle memory
-C = [
-  "extend_to_line_end",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-  "insert_mode",
-]
-D = [
-  "extend_to_line_end",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-]
-G = "goto_file_end"
-V = ["select_mode", "extend_to_line_bounds"]
+C-A-l = ":format"
+C-j = "copy_selection_on_next_line"
+C-k = "copy_selection_on_prev_line"
 
-# 📋 Clipboard and selection keybindings
-x = ["yank_main_selection_to_clipboard", "delete_selection"]
-p = ["select_mode", "paste_clipboard_after", "collapse_selection"]
-P = [
-  "extend_line",
-  "yank_main_selection_to_clipboard",
-  "collapse_selection",
-  "paste_clipboard_before",
-  "select_mode"
-]
-Y = [
-  "extend_to_line_end",
-  "yank_main_selection_to_clipboard",
-  "collapse_selection",
-]
+g.m = ["goto_last_modified_file", "goto_last_modification"]
 
-# 🔀 Movement and selection keybindings
-w = ["move_next_word_start", "move_char_right", "collapse_selection"]
-W = ["move_next_long_word_start", "move_char_right", "collapse_selection"]
-e = ["move_next_word_end", "collapse_selection"]
-E = ["move_next_long_word_end", "collapse_selection"]
-b = ["move_prev_word_start", "collapse_selection"]
-B = ["move_prev_long_word_start", "collapse_selection"]
-i = ["insert_mode", "collapse_selection"]
-a = ["append_mode", "collapse_selection"]
-u = ["undo", "collapse_selection"]
-C-r = ["redo", "collapse_selection"]
-esc = ["collapse_selection", "keep_primary_selection"]
-
-# 🔍 Search keybindings
 "*" = [
   "move_char_right",
   "move_prev_word_start",
@@ -146,245 +55,32 @@ esc = ["collapse_selection", "keep_primary_selection"]
   "search_selection",
   "search_next",
 ]
-"#" = [
-  "move_char_right",
-  "move_prev_word_start",
-  "move_next_word_end",
-  "search_selection",
-  "search_prev",
-]
-
-
-[keys.normal.C-b]
-F5 = ":run-shell-command dothelix run"
-F9 = ":run-shell-command dothelix build"
 
 [keys.normal.space]
-# 📁 File and view navigation keybindings
 G = "changed_file_picker"
-R = "@miw:clipboard-paste-replace<ret>"
-Y = "@miw:clipboard-yank<ret>"
-g = ":sh ~/.config/helix/scripts/lazygit.sh"
-e = ":sh ~/.config/helix/scripts/yazi.sh"
-t = ":sh ~/.config/helix/scripts/terminal.sh"
-
+g = [":write-all", ":insert-output lazygit> /dev/tty", ":redraw", ":reload-all"]
 h = "jump_view_left"
 j = "jump_view_down"
 k = "jump_view_up"
 l = "jump_view_right"
 d = "hover"
-
-[keys.normal.c]
-# 📝 Change keybindings
-e = [
-  "move_next_word_end",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-  "insert_mode",
-]
-
-[keys.normal.d]
-# 🗑️ Delete keybindings
-d = [
-  "extend_to_line_bounds",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-]
-s = "surround_delete"
-e = [
-  "move_next_word_end",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-]
-j = [
-  "select_mode",
-  "extend_to_line_bounds",
-  "extend_line_below",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-  "normal_mode",
-]
-down = [
-  "select_mode",
-  "extend_to_line_bounds",
-  "extend_line_below",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-  "normal_mode",
-]
-k = [
-  "select_mode",
-  "extend_to_line_bounds",
-  "extend_line_above",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-  "normal_mode",
-]
-up = [
-  "select_mode",
-  "extend_to_line_bounds",
-  "extend_line_above",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-  "normal_mode",
-]
-G = [
-  "select_mode",
-  "extend_to_line_bounds",
-  "goto_last_line",
-  "extend_to_line_bounds",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-  "normal_mode",
-]
-w = [
-  "move_next_word_start",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-]
-W = [
-  "move_next_long_word_start",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-]
-g = { g = [
-  "select_mode",
-  "extend_to_line_bounds",
-  "goto_file_start",
-  "extend_to_line_bounds",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-  "normal_mode",
-] }
-
-
-[keys.normal.y]
-# 📋 Yank keybindings
-y = [
-  "extend_to_line_bounds",
-  "yank_main_selection_to_clipboard",
-  "normal_mode",
-  "collapse_selection",
-]
-j = [
-  "select_mode",
-  "extend_to_line_bounds",
-  "extend_line_below",
-  "yank_main_selection_to_clipboard",
-  "collapse_selection",
-  "normal_mode",
-]
-down = [
-  "select_mode",
-  "extend_to_line_bounds",
-  "extend_line_below",
-  "yank_main_selection_to_clipboard",
-  "collapse_selection",
-  "normal_mode",
-]
-k = [
-  "select_mode",
-  "extend_to_line_bounds",
-  "extend_line_above",
-  "yank_main_selection_to_clipboard",
-  "collapse_selection",
-  "normal_mode",
-]
-up = [
-  "select_mode",
-  "extend_to_line_bounds",
-  "extend_line_above",
-  "yank_main_selection_to_clipboard",
-  "collapse_selection",
-  "normal_mode",
-]
-G = [
-  "select_mode",
-  "extend_to_line_bounds",
-  "goto_last_line",
-  "extend_to_line_bounds",
-  "yank_main_selection_to_clipboard",
-  "collapse_selection",
-  "normal_mode",
-]
-w = [
-  "move_next_word_start",
-  "yank_main_selection_to_clipboard",
-  "collapse_selection",
-  "normal_mode",
-]
-W = [
-  "move_next_long_word_start",
-  "yank_main_selection_to_clipboard",
-  "collapse_selection",
-  "normal_mode",
-]
-g = { g = [
-  "select_mode",
-  "extend_to_line_bounds",
-  "goto_file_start",
-  "extend_to_line_bounds",
-  "yank_main_selection_to_clipboard",
-  "collapse_selection",
-  "normal_mode",
-] }
+w.o = "wonly"
+w.x = ":buffer-close-others!"
 
 [keys.insert]
-# ✏️ Insert mode keybindings
 esc = ["collapse_selection", "normal_mode"]
 C-space = "completion"
 
-
 [keys.select]
-# 🔲 Select mode keybindings
-# 🔽 Escape the madness! No more fighting with the cursor! Or with multiple cursors!
 esc = ["collapse_selection", "normal_mode"]
 
-# 📝 Navigation and selection
-"{" = ["extend_to_line_bounds", "goto_prev_paragraph"]
-"}" = ["extend_to_line_bounds", "goto_next_paragraph"]
+"]" = "goto_next_paragraph"
+"[" = "goto_prev_paragraph"
 
-G = "goto_file_end"
-
-k = ["extend_line_up", "extend_to_line_bounds"]
-j = ["extend_line_down", "extend_to_line_bounds"]
-
-# 🗑️ Deletion
-D = ["extend_to_line_bounds", "delete_selection", "normal_mode"]
-d = ["yank_main_selection_to_clipboard", "delete_selection"]
-x = ["yank_main_selection_to_clipboard", "delete_selection"]
-
-# 📝 Changing and modifying selection
-C = ["goto_line_start", "extend_to_line_bounds", "change_selection"]
-c = ["yank_main_selection_to_clipboard", "delete_selection", "insert_mode"]
 S = "surround_add"
-u = ["switch_to_lowercase", "collapse_selection", "normal_mode"]
-U = ["switch_to_uppercase", "collapse_selection", "normal_mode"]
 
-# 🔲 Text object selection
-i = "select_textobject_inner"
-a = "select_textobject_around"
-
-# 📋 Yanking and pasting
-y = [
-  "yank_main_selection_to_clipboard",
-  "normal_mode",
-  "flip_selections",
-  "collapse_selection",
-]
-Y = [
-  "extend_to_line_bounds",
-  "yank_main_selection_to_clipboard",
-  "goto_line_start",
-  "collapse_selection",
-  "normal_mode",
-]
-p = [
-  "paste_clipboard_before",
-  "yank_main_selection_to_clipboard",
-  "delete_selection",
-]
-P = ["extend_to_line_end", "paste_clipboard_before"]
+C-j = "copy_selection_on_next_line"
+C-k = "copy_selection_on_prev_line"
 
 K = [
   "yank_main_selection_to_clipboard",
@@ -400,5 +96,3 @@ J = [
   "paste_clipboard_before",
   "select_mode",
 ]
-
-g.p = "match_brackets"
