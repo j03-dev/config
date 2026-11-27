@@ -37,6 +37,11 @@ window-rule {
     open-floating true
 }
 
+window-rule {
+    match app-id="^one.alynx.showmethekey$"
+    open-floating true
+}
+
 // @id=dms-window-opaque @name=DMS Window Opaque
 window-rule {
     match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"

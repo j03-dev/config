@@ -78,8 +78,19 @@ keybinds clear-defaults=true{
     scroll {
         bind "e" { EditScrollback; SwitchToMode "normal"; }
         bind "s" { SwitchToMode "entersearch"; SearchInput 0; }
+        // select the command + output at the current scroll position (needs OSC 133 - fish sends it)
+        bind "m" { SelectCommandAtScrollPosition; }
+        // copy the selection made with "m" to the clipboard
+        bind "y" { Copy; SwitchToMode "normal"; }
+        // copy the output of the last command directly
+        bind "c" { CopyLastCommandOutput; SwitchToMode "normal"; }
+        // jump between prompts
+        bind "[" { ScrollToPreviousPrompt; }
+        bind "]" { ScrollToNextPrompt; }
     }
     search {
+        bind "m" { SelectCommandAtScrollPosition; }
+        bind "y" { Copy; SwitchToMode "normal"; }
         bind "c" { SearchToggleOption "CaseSensitivity"; }
         bind "n" { Search "down"; }
         bind "o" { SearchToggleOption "WholeWord"; }
@@ -245,13 +256,13 @@ load_plugins {
 
 
 terminal {
-    font "monospace"
-    font_size 14
+    font "JetBrainsMono Nerd Font"
+    font_size 12
 }
 
 web_client {
-    font "monospace"
-    font_size 14
+    font "JetBrainsMono Nerd Font"
+    font_size 12
 }
  
 theme "github_dark"
